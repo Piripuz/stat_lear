@@ -1,0 +1,92 @@
+#+TITLE: Statistical Learning
+#+SUBTITLE: Lecture 1
+#+AUTHOR: Pietro Giardina
+#+EMAIL: pietro.giardina@unicaen.fr
+
+
+#+OPTIONS: toc:nil timestamp:nil email:t reveal_history:t num:t
+
+#+EXPORT_FILE_NAME: export/slides.pdf
+
+#+REVEAL_ROOT: ../../node_modules/reveal.js
+#+REVEAL_VERSION: 6
+#+REVEAL_HLEVEL: 2
+#+REVEAL_THEME: white
+#+REVEAL_TRANS: fade
+#+REVEAL_PLUGINS: (markdown notes search zoom)
+
+#+REVEAL_ADD_PLUGIN: simplemenu Simplemenu ../reveal.js-simplemenu/plugin/simplemenu/simplemenu.js
+#+REVEAL_EXTRA_OPTIONS: simplemenu: {flat: true}
+
+#+REVEAL_EXTRA_CSS: ../../styles.css
+#+REVEAL_EXTRA_CSS: ../extra.css
+
+* Introduction
+:PROPERTIES:
+:REVEAL_EXTRA_ATTR: data-name="Introduction"
+:END:
+
+** Structure of the course
+
+- From next week: 1h class, 1h exercise session
+- Exercises on jupyter notebooks
+
+*** Jupyter Notebooks
+
+** Use of LLMs/@@html:<em>AI</em>@@
+
+- People *do* use LLMs for programming
+- I do not encourage students to use LLMs, neither I discourage them from
+- You do need at least to understand what the LLM does
+
+*** What LLM?
+
+- LLMs need a lot of compute power: you will unlikely get them for free
+- Open weights solutions exist and are usually cheaper than big closed source models
+- If needed, I can help setting them up
+
+** Brief Outline
+| 08/1 (Today) | Course introduction: administrative things, Python, data, model |
+| 15/1         | Linear Models for Supervised Learning                           |
+| 22/1         | Tree-based and Ensemble Models                                  |
+| 29/1         | Model Evaluation                                                |
+| 5/2          | Models for Unsupervised Learning                                |
+| 12/2         | Brief intro to Neural Networks                                  |
+
+* Python in Machine Learning
+:PROPERTIES:
+:REVEAL_EXTRA_ATTR: data-name="Python"
+:END:
+
+Python is the leading programming language in Machine Learning.
+
+- Python *is not* a fast language
+- Its fortune is due to a huge number of good libraries
+- Python has a high level of abstraction
+- The language is expressive and simple
+
+** Why Python?
+
+With the right library, complex models can be executed with very simple commands
+
+# These could appear click after click
+
+#+begin_src python
+  from sklearn.ensemble import RandomForestClassifier
+
+  classifier = RandomForestClassifier()
+  classifier.fit(X_train, Y_train)
+
+  classifier.predict(X_future)
+#+end_src
+
+*** Using LLMs in Python
+
+- LLMs speak Python extremely well.
+- Its readability favours easy comprehension of generated code, and of what is unneeded
+- *Advice:* adhere to the KISS principle/Occam's razor
+
+* Exam
+:PROPERTIES:
+:REVEAL_EXTRA_ATTR: data-name="Exam"
+:END:

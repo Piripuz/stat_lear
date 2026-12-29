@@ -1,0 +1,4 @@
+export/
+.agent-shell/
+node_modules/
+*.json

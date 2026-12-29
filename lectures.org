@@ -1,0 +1,83 @@
+#+TITLE: Statistical Learning
+
+#+OPTIONS: title:t
+#+OPTIONS: author:nil
+#+OPTIONS: toc:nil
+
+#+EXPORT_FILE_NAME: export/lectures.pdf
+
+* Lecture 1 (2h): Intro
+** Structure of the course
+*** Theory, application on notebooks
+*** Use of LLMs
+*** Outline
+** Python
+*** Why Python
+**** High performance frameworks (just mention)
+- pytorch, tensorflow
+- jax, autodiff
+**** Data visualization
+*** Used libraries
+- scikit-learn
+- numpy, pandas
+- matplotlib
+** Formal
+*** What is Data
+- What are data
+- Different types of data: temporal, spatial, etc
+- Different types of features: discrete, continuous, binary
+- Different encodings, expressiveness
+- Curse of dimensionality (very brief)
+- Examples: MNIST, iris, LLMs, Netflix prize, [[https://archive.ics.uci.edu/][UCI]]
+*** What is Model
+- Learning function
+  #+begin_quote
+  A computer program is said to learn from experience E with respect to some class of tasks T and performance measure P,
+  if its performance at the tasks in T, as measured by P, improves with experience E.
+  #+end_quote
+- Generalization error, train/test split
+- Again, examples with vision
+*** Supervised vs Unsupervised
+- Data labeling
+- Example: MNIST
+* Lecture 2: Linear Models for Supervised Learning
+** Limits
+- Expanding linear models through non-linear features
+** Linear regression
+- Optimum can be analytically solved,
+  but optimizing could yield the same result
+- Loss functions, MSE vs MAE
+** Ridge regression
+** Logistic regression
+- Class imbalance
+* Lecture 3: Tree-based and Ensemble Methods for Supervised Learning
+** Tree-based models
+*** Decision trees
+- Dichotomous keys
+- Error measures: classification error vs Gini, Entropy
+- Maximising purity at each split
+** Ensemble methods
+- Bagging
+- Boosting
+- Random Forests
+* Lecture 4: Model Evaluation
+** Bias-variance tradeoff
+*** Hyperparameters controlling model complexity
+Connect to studied models:
+- Depth of trees
+- Regularization in regression
+** Model evaluation
+*** Training-test set
+*** Cross-validation
+**** k-fold
+*** Performance evaluation
+* Lecture 5: Unsupervised Learning
+** Models
+*** K-means
+*** Dimensionality reduction - PCA
+** Issues
+*** Choosing k
+- Elbow
+- Silhouette
+* Lecture 6: Neural Networks in Brief
+Neural Networks (small demo)
