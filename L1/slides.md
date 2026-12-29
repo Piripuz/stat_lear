@@ -20,7 +20,7 @@ Lecture 1
 Pietro Giardina · [pietro.giardina@unicaen.fr](mailto:pietro.giardina@unicaen.fr)
 
 ---
-section: 'Introduction'
+section: 'About the course'
 ---
 
 # Structure of the course
@@ -50,7 +50,7 @@ section: 'Introduction'
 
 <ul>
 <li v-click="1">LLMs need a lot of compute power: you will unlikely get them for free</li>
-<li v-click="2">Open weights solutions exist and are usually cheaper than big closed source models</li>
+<li v-click="2">Open weights solutions exist and are usually cheaper than big closed source models. They may be way cheaper.</li>
 <li v-click="2">If needed, I can help setting them up</li>
 </ul>
 
@@ -85,16 +85,22 @@ section: 'Python'
 
 Python is the leading programming language in Machine Learning.
 
+<v-clicks>
+
 - Python **is not** a fast language
 - Its fortune is due to a huge number of good libraries
 - Python has a high level of abstraction
 - The language is expressive and simple
+
+</v-clicks>
 
 ---
 
 # Why Python?
 
 With the right library, complex models can be executed with very simple commands
+
+<v-click>
 
 ```python
 from sklearn.ensemble import RandomForestClassifier
