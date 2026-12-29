@@ -100,11 +100,7 @@ classifier.predict(X_future)
 
 ---
 
-# Using LLMs in Python
-
-- LLMs speak Python extremely well.
-- Its readability favours easy comprehension of generated code, and of what is unneeded
-- **Advice:** LLMs adhere to the KISS principle/Occam's razor
+<KissAnimation />
 
 ---
 
