@@ -58,14 +58,24 @@ section: 'Introduction'
 
 # Brief Outline
 
-| Date         | Topic                                                           |
-|--------------|-----------------------------------------------------------------|
-| 08/1 (Today) | Course introduction: administrative things, Python, data, model |
-| 15/1         | Linear Models for Supervised Learning                           |
-| 22/1         | Tree-based and Ensemble Models                                  |
-| 29/1         | Model Evaluation                                                |
-| 5/2          | Models for Unsupervised Learning                                |
-| 12/2         | Brief intro to Neural Networks                                  |
+| Date         | Lecture duration | Topic                                                           |
+|--------------|------------------|-----------------------------------------------------------------|
+| 08/1 (Today) | 2h               | Course introduction: administrative things, Python, data, model |
+| 15/1         | 1h               | Linear Models for Supervised Learning                           |
+| 22/1         | 1h               | Tree-based and Ensemble Models                                  |
+| 29/1         | 1h               | Model Evaluation                                                |
+| 5/2          | 1h               | Models for Unsupervised Learning                                |
+| 12/2         | 1h               | Brief intro to Neural Networks                                  |
+
+---
+
+# Exam
+
+The exam will be a project - applying ML techniques to some dataset.
+
+* You will have considerable freedom in choosing what to work on
+* Grade will be determined by the value of the idea behind the project
+* Do not hesitate in asking for help if you have questions
 
 ---
 section: 'Python'
@@ -95,10 +105,77 @@ classifier.fit(X_train, Y_train)
 classifier.predict(X_future)
 ```
 
+</v-click>
+
 ---
 
 <KissAnimation />
 
 ---
 
-# Exam
+# Fundamental Libraries
+
+Mainstream and fundamental libraries for machine learning:
+
+| Library        | Usage                                                                                  |
+|----------------|----------------------------------------------------------------------------------------|
+| `numpy`        | Numerical and scientific computing                                                     |
+| `pandas`       | Data analysis and handling                                                             |
+| `matplotlib`   | Plots. Very powerful                                                                   |
+| `scikit learn` | Machine Learning library. All the main ML algorithms, main library used in the course. |
+
+---
+
+# Other Libraries
+
+| Library                       | Usage                                         |
+|-------------------------------|-----------------------------------------------|
+| `seaborn`                     | Simpler plotting. Not too powerful            |
+| `scipy`                       | More functions for scientific computing       |
+| `pytorch`                     | Deep Learning                                 |
+| `opencv`                      | Computer vision                               |
+| `transformers` (hugging face) | Deep Learning for Natural Language Processing |
+
+<v-click>
+
+Being a general-purpose programming language, python's ecosystem is huge and well integrated with all of this.
+
+</v-click>
+
+---
+class: pipeline-slide
+---
+
+# Typical Pipeline
+
+```mermaid
+%%{init: {
+  "look": "classic",
+  "flowchart": {
+    "padding": 26,
+    "nodeSpacing": 40,
+    "rankSpacing": 40,
+    "wrappingWidth": 290,
+    "minNodeWidth": 240
+  },
+  "themeVariables": { "fontSize": "26px" },
+  "themeCSS": ".marker { overflow: visible; } .marker path { transform: scale(2.4); transform-box: fill-box; transform-origin: 100% 50%; } .step { text-align: left; } .step b { font-size: 1.1em; } .step ul { margin: 0.5em 0 0 1.1em; padding: 0; line-height: 1.5; }"
+}}%%
+flowchart LR
+  A("<div class='step'><b>Data import and processing</b><ul><li>pandas</li><li>numpy</li></ul></div>")
+  B("<div class='step'><b>Model training and prediction</b>\nDepending on the use case: <ul><li>scikit-learn</li><li>pytorch</li><li>transformers</li></ul></div>")
+  C("<div class='step'><b>Data visualization</b><ul><li>matplotlib</li><li>seaborn</li></ul></div>")
+
+  A --> B --> C
+
+  classDef box fill:#f8f9fb,stroke:#3b4252,stroke-width:2.5px,color:#222,rx:16,ry:16;
+  class A,B,C box;
+  linkStyle default stroke:#3b4252,stroke-width:6px;
+```
+
+<style>
+.pipeline-slide { display: flex; flex-direction: column; justify-content: center; }
+.pipeline-slide .my-auto { width: 100%; }
+.pipeline-slide h1 { text-align: center; }
+</style>
+
