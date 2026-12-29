@@ -123,12 +123,21 @@ classifier.predict(X_future)
 
 Mainstream and fundamental libraries for machine learning:
 
+<v-clicks>
+
 | Library        | Usage                                                                                  |
 |----------------|----------------------------------------------------------------------------------------|
 | `numpy`        | Numerical and scientific computing                                                     |
 | `pandas`       | Data analysis and handling                                                             |
 | `matplotlib`   | Plots. Very powerful                                                                   |
 | `scikit learn` | Machine Learning library. All the main ML algorithms, main library used in the course. |
+
+</v-clicks>
+
+<style>
+thead { display: none; }
+</style>
+
 
 ---
 
@@ -170,7 +179,7 @@ class: pipeline-slide
 flowchart LR
   A("<div class='step'><b>Data import and processing</b><ul><li>pandas</li><li>numpy</li></ul></div>")
   B("<div class='step'><b>Model training and prediction</b>\nDepending on the use case: <ul><li>scikit-learn</li><li>pytorch</li><li>transformers</li></ul></div>")
-  C("<div class='step'><b>Data visualization</b><ul><li>matplotlib</li><li>seaborn</li></ul></div>")
+  C("<div class='step'><b>Display of data and model predictions</b><ul><li>matplotlib</li><li>seaborn</li></ul></div>")
 
   A --> B --> C
 
@@ -184,4 +193,78 @@ flowchart LR
 .pipeline-slide .my-auto { width: 100%; }
 .pipeline-slide h1 { text-align: center; }
 </style>
+
+---
+section: 'Data'
+---
+
+# What is Data?
+
+Data is whatever kind of recorded information:
+
+<v-clicks lists="1">
+
+  * Numbers
+  * Objects
+  * Images
+  * Text
+  * ...
+
+It can be thought of as a standardized measurement of objects of the same basic type.
+
+Each of such measurement of a single object is called *observation*, or *data point*.
+It will be described by a number of *features*
+
+</v-clicks>
+
+---
+
+# Features
+
+<v-click>
+
+A *feature* (or *attribute*, *property*) is a recordable characteristic of a data point, 
+used as input to a model.
+
+</v-click>
+<v-click>
+
+## Example
+
+Suppose we are trying to distinguish working days from holidays.
+We could want to use features such as
+
+* Number of day in the month
+* Name of the month
+
+</v-click>
+<v-click>
+
+Other features exist, but may not be useful.
+These include for instance
+
+* Maximum temperature of the day in Caen
+* The moon phase in Caen
+
+</v-click>
+
+---
+
+# Kinds of features
+
+<v-clicks lists="1">
+
+Apart from being more or less informative, features can fall into two categories: **qualitative** and **quantitative**.
+
+* The maximum temperature in Caen is a **quantitative** feature: it is numerical, and a value can be bigger than another one.
+* The moon phase is a **qualitative** feature: it takes values in a finite set, and there is no clear ordering of its values.
+
+For handling qualitative features, numeric codes are derived from them.
+The process of finding out a numeric code is an *encoding*
+
+</v-clicks>
+
+---
+
+# Encoding
 
