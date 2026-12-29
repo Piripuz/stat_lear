@@ -6,9 +6,6 @@ defaults:
     layout: center
     transition: fade
 
-addons:
-  - slidev-component-progress
-
 title: Statistical Learning
 author: Pietro Giardina
 
