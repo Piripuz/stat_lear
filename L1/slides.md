@@ -344,3 +344,227 @@ The process of finding out a numeric code is an *encoding*
 
 # Encoding
 
+<v-clicks>
+
+When turning a qualitative feature into a number,
+the feature is embedded in some numerical space and inherits its topological properties:
+we now have some notion of *closeness*.
+
+Encodings can be more or less natural and expressive,
+and it is nice to keep this in mind when designing a model
+
+</v-clicks>
+
+<!-- Examples with natural language are not bad - synonims should be close -->
+
+---
+
+# Example dataset
+
+Suppose you have a dataset about cars
+
+<div v-click="1">
+<table>
+<thead>
+<tr>
+<th><span v-click="4" class="qual">Manufacturer</span></th>
+<th><span v-click="3" class="quant">Year</span></th>
+<th><span v-click="4" class="qual">Color</span></th>
+<th><span v-click="3" class="quant">Power</span></th>
+</tr>
+</thead>
+<tbody v-click="2">
+<tr>
+<td><span v-click="4" class="qual">Citroen</span></td>
+<td><span v-click="3" class="quant">2009</span></td>
+<td><span v-click="4" class="qual">green</span></td>
+<td><span v-click="3" class="quant">54.32 hp</span></td>
+</tr>
+<tr>
+<td><span v-click="4" class="qual">Peugeot</span></td>
+<td><span v-click="3" class="quant">2007</span></td>
+<td><span v-click="4" class="qual">red</span></td>
+<td><span v-click="3" class="quant">35 hp</span></td>
+</tr>
+<tr>
+<td><span v-click="4" class="qual">Renault</span></td>
+<td><span v-click="3" class="quant">2005</span></td>
+<td><span v-click="4" class="qual">blue</span></td>
+<td><span v-click="3" class="quant">46.4 hp</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p v-click="2">
+What features are <span v-click="3" class="quant">quantitative</span>? What are <span v-click="4" class="qual">qualitative</span>?
+</p>
+
+<div v-click="5">
+How should the <span style="color: red">qualitative</span> features be encoded?
+</div>
+
+<style>
+.quant.slidev-vclick-target,
+.qual.slidev-vclick-target {
+  opacity: 1 !important;
+}
+.quant.slidev-vclick-prior,
+.quant.slidev-vclick-current {
+  color:green;
+}
+.qual.slidev-vclick-prior,
+.qual.slidev-vclick-current {
+  color: red;
+}
+</style>
+
+---
+
+# Encoding
+
+Consider the *color* feature. How can numerical codes represent it?
+
+<div v-click="1">
+
+First idea: just take integer numbers for them:
+
+<div v-click="2" class="move-trigger"></div>
+
+<svg class="encoding" viewBox="0 0 660 290" width="100%" style="max-width: 660px">
+  <g class="axis">
+    <line x1="80" y1="230" x2="640" y2="230" stroke="currentColor" stroke-width="2"></line>
+    <line x1="160" y1="220" x2="160" y2="240" stroke="currentColor" stroke-width="2"></line>
+    <line x1="360" y1="220" x2="360" y2="240" stroke="currentColor" stroke-width="2"></line>
+    <line x1="560" y1="220" x2="560" y2="240" stroke="currentColor" stroke-width="2"></line>
+    <text x="160" y="264" text-anchor="middle">0</text>
+    <text x="360" y="264" text-anchor="middle">1</text>
+    <text x="560" y="264" text-anchor="middle">2</text>
+  </g>
+
+  <text x="10" y="20">Color</text>
+  <text x="150" y="20">Numerical code</text>
+  <line class="sep" x1="10" y1="28" x2="320" y2="28"></line>
+
+  <rect class="cell cell-green" x="10" y="30" width="44" height="30" rx="4" fill="green"></rect>
+  <text x="150" y="51">0</text>
+  <line class="sep" x1="10" y1="64" x2="320" y2="64"></line>
+  <rect class="cell cell-red" x="10" y="68" width="44" height="30" rx="4" fill="red"></rect>
+  <text x="150" y="89">1</text>
+  <line class="sep" x1="10" y1="102" x2="320" y2="102"></line>
+  <rect class="cell cell-blue" x="10" y="106" width="44" height="30" rx="4" fill="blue"></rect>
+  <text x="150" y="127">2</text>
+  <line class="sep" x1="10" y1="140" x2="320" y2="140"></line>
+
+  <rect class="dot green" x="10" y="30" width="44" height="30" rx="4" fill="green"></rect>
+  <rect class="dot red" x="10" y="68" width="44" height="30" rx="4" fill="red"></rect>
+  <rect class="dot blue" x="10" y="106" width="44" height="30" rx="4" fill="blue"></rect>
+</svg>
+
+</div>
+
+<div v-click="3">
+Why is <span style="color: green">green</span> closer to <span style="color: red">red</span> than to <span style="color: blue">blue</span>?
+</div>
+
+<style>
+.encoding text {
+  fill: currentColor;
+  font-family: inherit;
+  font-size: 18px;
+}
+.encoding .sep {
+  stroke: currentColor;
+  stroke-opacity: 0.2;
+  stroke-width: 1;
+}
+.encoding .cell {
+  transition: opacity 0.4s ease;
+}
+.encoding .dot {
+  transform: translate(0px, 0px);
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.encoding .axis {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.move-trigger.slidev-vclick-prior + .encoding .axis,
+.move-trigger.slidev-vclick-current + .encoding .axis {
+  opacity: 1;
+}
+.move-trigger.slidev-vclick-prior + .encoding .cell,
+.move-trigger.slidev-vclick-current + .encoding .cell {
+  opacity: 0.35;
+}
+.move-trigger.slidev-vclick-prior + .encoding .green,
+.move-trigger.slidev-vclick-current + .encoding .green {
+  transform: translate(128px, 185px);
+}
+.move-trigger.slidev-vclick-prior + .encoding .red,
+.move-trigger.slidev-vclick-current + .encoding .red {
+  transform: translate(328px, 147px);
+  transition-delay: 0.1s;
+}
+.move-trigger.slidev-vclick-prior + .encoding .blue,
+.move-trigger.slidev-vclick-current + .encoding .blue {
+  transform: translate(528px, 109px);
+  transition-delay: 0.2s;
+}
+</style>
+
+---
+
+# One-hot encoding
+
+<v-clicks tables="1">
+
+Instead of encoding the features in $\mathbb{N}$, we encode them in $\mathbb{N}^n$, where $n$ is the number of possible categories.
+
+Suppose the possible colours are red, green and blue. $n = 3$.
+
+| Colour | Numerical code                              |
+|--------|---------------------------------------------|
+| <span class="swatch" style="background: red"></span>   | $\begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix}$ |
+| <span class="swatch" style="background: green"></span> | $\begin{pmatrix} 0 \\ 1 \\ 0 \end{pmatrix}$ |
+| <span class="swatch" style="background: blue"></span>  | $\begin{pmatrix} 0 \\ 0 \\ 1 \end{pmatrix}$ |
+
+</v-clicks>
+
+<style>
+table {
+  font-size: 0.8em;
+}
+.swatch {
+  display: block;
+  width: 40%;
+  height: 2.5em;
+  border-radius: 4px;
+}
+</style>
+
+---
+
+# One-hot encoding: pros and cons
+
+<v-clicks depth="2">
+
+  * <span style="color: green; font-weight: bold">Pros:</span>
+    * No implicit ordering exists on dimensions
+    * Categories are properly separated
+  * <span style="color: red; font-weight: bold">Cons:</span>
+    * A priori, inefficient storage of data
+    * Loss of flexibility for categories that could be slightly dependant
+
+</v-clicks>
+
+<!-- Colours are slightly dependant: purple is blue + red -->
+
+---
+
+# Key Takeouts on Data
+
+* **Data** are information about the world, and are distinguished by the values of their **features**
+* Features can be quantitative or qualitative
+* Qualitative features need to be turned to numbers. Encodings should be carefully designed
+

@@ -14,6 +14,7 @@
     "slidev-theme-frankfurt": "^1.1.1"
   },
   "devDependencies": {
+    "@slidev/addon-katex": "^54.0.0",
     "@slidev/addon-mermaid": "^54.0.0",
     "@slidev/cli": "^54.0.0",
     "@slidev/theme-default": "^0.25.0"
