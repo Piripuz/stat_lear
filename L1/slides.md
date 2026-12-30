@@ -11,6 +11,7 @@ author: Pietro Giardina
 
 presenter: true
 
+layout: intro
 ---
 
 # Statistical Learning
@@ -21,6 +22,11 @@ Pietro Giardina · [pietro.giardina@unicaen.fr](mailto:pietro.giardina@unicaen.f
 
 ---
 section: 'About the course'
+layout: section
+---
+
+# About the course
+
 ---
 
 # Structure of the course
@@ -79,6 +85,11 @@ The exam will be a project - applying ML techniques to some dataset.
 
 ---
 section: 'Introduction'
+layout: section
+---
+
+# Introduction
+
 ---
 
 # Machine learning
@@ -154,6 +165,11 @@ but differ in focus and goals:
 
 ---
 section: 'Python'
+layout: section
+---
+
+# Python
+
 ---
 
 # Python in Machine Learning
@@ -272,6 +288,11 @@ flowchart LR
 
 ---
 section: 'Data'
+layout: section
+---
+
+# Data
+
 ---
 
 # What is Data?
