@@ -34,5 +34,8 @@ CWD: ~/Universita/stat_lear/classes
     sleep, GET /screenshot, POST /execute/sync).
   - Measure layout via `getBoundingClientRect()`; CSS px are scaled by the
     slide (~0.886 at a 980px window).
+- Mermaid (`@slidev/addon-mermaid` v12): curved-edge config is unreliable
+  (renders rounded/orthogonal corners). Use inline `<svg>` for precise diagrams.
+- Inline SVG: use `style="font-size:20px"`, not `font-size="20"` (scaled oddly).
 - If you learn something useful for future agents, or notice that the file is stale,
   ask the user to add or update it in this AGENTS.md.
