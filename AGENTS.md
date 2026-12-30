@@ -1,5 +1,5 @@
 ## Statistical Learning slides (Slidev)
-CWD: ~/Università/stat_lear/lectures
+CWD: ~/Universita/stat_lear/classes
 
 - Branch `slidev` uses Slidev (installed globally via yay, v53.5.2); `master`
   keeps an old org-re-reveal + reveal.js 6 setup.
@@ -15,6 +15,13 @@ CWD: ~/Università/stat_lear/lectures
 - Slides are separated by `---`. Use `layout: section` for section/title slides
   (replaces org `*` headings + `data-name`). Slidev has no vertical slide
   stacks: flatten org `***` levels into linear slides.
+- The `section:` frontmatter key is custom metadata read by
+  `addon/global-top.vue` to build the top chapter bar; it is independent from
+  `layout: section`.
+- The default `center` layout is a grid with `place-content-center`, so its
+  content shrink-wraps. To make content span full slide width, add a frontmatter
+  class and set it to `display: flex; flex-direction: column;
+  justify-content: center;`.
 - `lectures.org` is the course outline (planning only), not slides.
 - Checking slides headlessly:
   - Slide route `http://localhost:PORT/N` uses 1-based slide order (no `#/`).
