@@ -4,3 +4,5 @@ node_modules/
 dist/
 .pi/
 .dir-locals.el
+
+.ipynb_checkpoints/

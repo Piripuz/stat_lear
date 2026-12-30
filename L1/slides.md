@@ -11,6 +11,8 @@ author: Pietro Giardina
 
 presenter: true
 
+jupyter: true
+
 layout: intro
 ---
 
@@ -35,8 +37,28 @@ layout: section
 - Exercises on jupyter notebooks
 
 ---
+export: false
+class: notebook-slide
+---
 
-# Jupyter Notebooks
+<iframe src="http://localhost:8888/lab/tree/intro.ipynb" />
+
+<style>
+.notebook-slide {
+  display: block !important;
+  position: relative;
+  padding: 0 !important;
+}
+.notebook-slide iframe {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: white;
+}
+</style>
 
 ---
 
