@@ -568,3 +568,89 @@ table {
 * Features can be quantitative or qualitative
 * Qualitative features need to be turned to numbers. Encodings should be carefully designed
 
+---
+
+# Example Datasets
+
+To give some intuition, here are some famous datasets in the ML community
+
+---
+layout: image-left
+image: ./images/irissetosa.jpg
+---
+
+# Iris dataset
+
+Observation about some observed flower species (*iris setosa, iris versicolor* and *iris virginica*).
+
+- 4 quantitative features: sepal length, sepal width, petal length, petal width
+- Task: predict the species from the four measurements
+
+| Sepal length | Sepal width | Petal length | Petal width | Species    |
+|--------------|-------------|--------------|-------------|------------|
+| 5.1          | 3.5         | 1.4          | 0.2         | setosa     |
+| 7.0          | 3.2         | 4.7          | 1.4         | versicolor |
+
+---
+class: mnist-slide
+---
+
+# MNIST dataset
+
+A dataset about handwritten digit recognition.
+
+- Images of handwritten digits 0–9
+- Each image is a 28×28 grid of grayscale pixels (values 0–255)
+- Task: predict the digit shown in the image
+
+<div class="mnist-gallery">
+  <figure><img src="./images/mnist/digit_1.png"><figcaption>1</figcaption></figure>
+  <figure><img src="./images/mnist/digit_2.png"><figcaption>2</figcaption></figure>
+  <figure><img src="./images/mnist/digit_3.png"><figcaption>3</figcaption></figure>
+  <figure><img src="./images/mnist/digit_6.png"><figcaption>6</figcaption></figure>
+  <figure><img src="./images/mnist/digit_2_2.png"><figcaption>2</figcaption></figure>
+  <figure><img src="./images/mnist/digit_4.png"><figcaption>4</figcaption></figure>
+  <figure><img src="./images/mnist/digit_1_2.png"><figcaption>1</figcaption></figure>
+</div>
+
+<style>
+.mnist-slide {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.mnist-gallery {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.4rem;
+  margin-top: 1rem;
+}
+.mnist-gallery figure {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  text-align: center;
+}
+.mnist-gallery img {
+  width: 6rem;
+  image-rendering: pixelated;
+}
+.mnist-gallery figcaption {
+  font-size: 1.4rem;
+}
+</style>
+
+---
+layout: iframe-right
+url: https://archive.ics.uci.edu/datasets
+---
+
+# Other Online Datasets
+
+Lots of different datasets are available online,
+and many of this can are economics-related.
+
+The [UCI](https://archive.ics.uci.edu/datasets) website is an excellent source
+for benchmark datasets.
