@@ -18,7 +18,7 @@ layout: intro
 
 Lecture 1 - 08/01
 
-Pietro Giardina · [pietro.giardina@unicaen.fr](mailto:pietro.giardina@unicaen.fr)
+Pietro Giardina · [pietro.giardina\@unicaen.fr](mailto:pietro.giardina@unicaen.fr)
 
 ---
 section: 'About the course'
@@ -671,7 +671,7 @@ url: https://archive.ics.uci.edu/datasets
 # Other Online Datasets
 
 Lots of different datasets are available online,
-and many of this can are economics-related.
+and many of these are economics-related.
 
-The [UCI](https://archive.ics.uci.edu/datasets) website is an excellent source
+The [UCI website](https://archive.ics.uci.edu/datasets) is an excellent source
 for benchmark datasets.
