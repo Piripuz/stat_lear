@@ -35,7 +35,7 @@ const currentChapter = computed(() =>
   chapters.value.find(chapter => chapter.pages.includes(nav.currentPage.value)),
 )
 
-const hiddenLayouts = ['intro', 'intro-image', 'intro-image-right', 'section', 'cover']
+const hiddenLayouts = ['intro', 'intro-image', 'intro-image-right', 'section', 'cover', 'statement', 'full']
 
 const showBar = computed(() =>
   nav.currentPage.value > 1

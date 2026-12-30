@@ -1,1 +1,12 @@
 /* Shared styles for all Slidev lectures (auto-loaded from the repo root). */
+
+:root {
+  /* chapter bar: 2 * 0.35rem padding + 2 * 0.25rem item padding + 0.8rem * 1.2 line-height + 1px border */
+  --chapter-bar-height: calc(2.16rem + 1px);
+}
+
+/* Reserve room above slide content when the chapter bar is shown. */
+.slidev-slide-content:has(> .chapter-bar) .slidev-page {
+  padding-top: var(--chapter-bar-height);
+  box-sizing: border-box;
+}
