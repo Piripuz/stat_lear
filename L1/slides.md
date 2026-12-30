@@ -16,7 +16,7 @@ layout: intro
 
 # Statistical Learning
 
-Lecture 1
+Lecture 1 - 08/01
 
 Pietro Giardina · [pietro.giardina@unicaen.fr](mailto:pietro.giardina@unicaen.fr)
 
@@ -341,7 +341,7 @@ Other features exist, but may not be useful.
 These include for instance
 
 * Maximum temperature of the day in Caen
-* The moon phase in Caen
+* The moon phase
 
 </v-click>
 
@@ -380,7 +380,7 @@ and it is nice to keep this in mind when designing a model
 
 ---
 
-# Example dataset
+# Dummy dataset
 
 Suppose you have a dataset about cars
 
@@ -574,12 +574,12 @@ table {
     * No implicit ordering exists on dimensions
     * Categories are properly separated
   * <span style="color: red; font-weight: bold">Cons:</span>
-    * A priori, inefficient storage of data
+    * A priori, a large number of parameters must be handled
     * Loss of flexibility for categories that could be slightly dependant
 
 </v-clicks>
 
-<!-- Colours are slightly dependant: purple is blue + red -->
+<!-- Colours are indeed slightly dependant: purple is blue + red -->
 
 ---
 
