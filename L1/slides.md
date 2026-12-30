@@ -78,14 +78,90 @@ The exam will be a project - applying ML techniques to some dataset.
 * Do not hesitate in asking for help if you have questions
 
 ---
+section: 'Introduction'
+---
+
+# Machine learning
+
+The field of machine learning saw huge improvements in recent years:
+
+<v-click>
+
+<div class="timeline">
+<div class="item"><span class="year">1997</span><b>Chess</b> — Deep Blue beats world champion Garry Kasparov</div>
+<div class="item"><span class="year">2015</span><b>Image recognition</b> — deep networks surpass human error on ImageNet</div>
+<div class="item"><span class="year">2016</span><b>Go</b> — AlphaGo beats world champion Lee Sedol 4–1</div>
+<div class="item"><span class="year">2016</span><b>Speech recognition</b> — Microsoft reaches human parity on conversational speech</div>
+<div class="item"><span class="year">2019</span><b>StarCraft II</b> — AlphaStar reaches Grandmaster level (top 0.2%)</div>
+<div class="item"><span class="year">2020</span><b>Breast cancer screening</b> — AI outperforms radiologists on breast cancer detection</div>
+<div class="item"><span class="year">2020</span><b>Language models</b> — GPT-3 shows few-shot learning at scale</div>
+<div class="item"><span class="year">2020</span><b>Protein folding</b> — AlphaFold2 predicts structures at near-experimental accuracy</div>
+<div class="item"><span class="year">2025</span><b>Competitive programming</b> — reasoning models match top gold-medal level at ICPC World Finals</div>
+<div class="item"><span class="year">2026</span><b>Millennium problems</b> — LLM-assisted proofs of Navier–Stokes, Riemann Hypothesis and BSD</div>
+</div>
+
+<span style="font-size: 0.8rem">Table inspired by [Finn Årup Nielsen's blog](https://finnaarupnielsen.wordpress.com/2015/03/15/status-on-human-vs-machines/).</span>
+
+</v-click>
+
+<style>
+.timeline {
+  border-left: 3px solid #c0392b;
+  padding-left: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  text-align: left;
+  margin-top: 1rem;
+}
+.timeline .item {
+  position: relative;
+  font-size: 0.9rem;
+  line-height: 1.3;
+}
+.timeline .item::before {
+  content: "";
+  position: absolute;
+  left: -1.42rem;
+  top: 0.25rem;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: #c0392b;
+}
+.timeline .year {
+  font-weight: 700;
+  color: #c0392b;
+  margin-right: 0.35rem;
+}
+</style>
+
+---
+
+# Machine Learning vs Econometrics
+
+Machine learning and econometrics share part of the setting,
+but differ in focus and goals:
+
+<v-clicks>
+
+ * **Goal** - We focus on accuracy of future prediction rather than the actual data-generating process: models can be nearly black-box.
+ * **Assumptions** - Minimal assumptions: models are allowed to be data-driven.
+ * **Data** - The data can be large, unstructured samples, such as images and text.
+ * **Validation** - Model evaluation is mainly empirical, instead of relying on theoretical properties.
+
+</v-clicks>
+
+---
 section: 'Python'
 ---
 
 # Python in Machine Learning
 
+<v-clicks lists="1">
+
 Python is the leading programming language in Machine Learning.
 
-<v-clicks>
 
 - Python **is not** a fast language
 - Its fortune is due to a huge number of good libraries
