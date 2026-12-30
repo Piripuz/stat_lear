@@ -68,7 +68,7 @@ const showBar = computed(() =>
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 0.25rem;
+  gap: 0;
   padding: 0.35rem 1rem;
   font-size: 0.8rem;
   line-height: 1.2;
@@ -78,6 +78,8 @@ const showBar = computed(() =>
 }
 
 .chapter-item {
+  flex: 1;
+  text-align: center;
   padding: 0.25rem 0.6rem;
   color: inherit;
   text-decoration: none;
