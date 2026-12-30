@@ -675,3 +675,265 @@ and many of these are economics-related.
 
 The [UCI website](https://archive.ics.uci.edu/datasets) is an excellent source
 for benchmark datasets.
+
+---
+section: Model
+layout: section
+---
+
+# Model
+
+---
+class: quote-slide
+---
+
+# What is a *model*?
+
+> "A computer program is said to learn from experience E with respect to some class of tasks T and performance measure P, if its performance at the tasks in T, as measured by P, improves with experience E."
+
+Tom Mitchell, *Machine Learning* (1997)
+
+<style>
+.quote-slide {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+}
+.quote-slide blockquote {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 0 0 0 1.5rem;
+  border-left: 3px solid #999;
+  border-radius: 0;
+  background: none;
+  font: 1.3rem/1.6 Georgia, serif;
+  text-align: justify;
+}
+.quote-slide blockquote p {
+  margin: 0;
+  line-height: 1.6;
+}
+.quote-slide blockquote + p {
+  max-width: 48rem;
+  margin: 1rem auto 0;
+  font-size: 1rem;
+  opacity: 0.75;
+}
+</style>
+
+---
+
+# Learning process
+
+Intuitively, the idea is as follows:
+
+ * **Model definition** - we write a program, that has some degree of flexibility
+ * **Training phase** - feeding data to the program, the program adapts to the data, *learning* insights about the behaviour of the data
+ * **Inference** - the adaptation done makes it perform better on data of the same kind as the ones seen during training
+
+Keep in mind that the model does not know the data on which it will perform inference beforehand.
+
+---
+
+# Generalization error
+
+To measure the performance of a model, two different errors are defined:
+
+ * **Training Error** - error computed on data on which training is performed
+ * **Generalization Error** - error computed on new, unseen data
+
+Simply caching every training sample (that is, remembering it) yields a perfect training error.
+That may not be a perfect model for some tasks.
+
+In general, we do not need to care too much about the training error:
+generalization error is much more insightful.
+
+---
+
+# Training-test split
+
+<v-clicks lists="1">
+
+Given a dataset, before training on it the dataset is split between a *test set* and a *training set*:
+
+  * Data in the **training set** are fed to the model to train it
+  * Data in the **test set** are used to compute the generalization error, and evaluate the model
+
+</v-clicks>
+<v-click>
+
+`scikit-learn` provides an easy way to randomly split a dataset:
+
+```python
+from sklearn.model_selection import train_test_split
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3)
+```
+
+</v-click>
+<v-click>
+
+This makes the test set take 30% of the data.
+The model is then trained on `X_train`, `y_train`.
+
+</v-click>
+
+---
+
+# Regression vs classification
+
+Given any data point, a model infers an output for it.
+
+The output itself can be qualitative or quantitative.
+Based on this, the model can be a
+
+  * **Regression model** - if the output is *quantitative*. *Logistic regression* is a nice example of this.
+  * **Classification model** - if the output is *qualitative*: its output are *classes*.
+
+---
+class: regression-slide
+---
+
+# Regression: Car dataset
+
+<svg class="regression-diagram" viewBox="0 0 860 250" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="regression-arrowhead" markerWidth="14" markerHeight="14" refX="10" refY="7" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L14,7 L0,14 Z" fill="#3b4252" />
+    </marker>
+  </defs>
+
+  <g v-click transform="rotate(-3 155 120)" style="filter: drop-shadow(5px 5px 3px rgba(0,0,0,0.15));">
+    <rect x="52" y="32" width="208" height="174" rx="3" fill="#fffdf5" stroke="#bbb" stroke-width="1.5" />
+    <text x="72" y="72" font-family="Georgia, serif" style="font-size:20px;font-weight:700" fill="#222">Car features</text>
+    <line x1="72" y1="82" x2="238" y2="82" stroke="#ddd" stroke-width="1" />
+    <g font-family="Georgia, serif" style="font-size:15.5px" fill="#222">
+      <circle cx="76" cy="101" r="2.2" fill="#333" />
+      <text x="88" y="106">manufacturer: Citroen</text>
+      <circle cx="76" cy="127" r="2.2" fill="#333" />
+      <text x="88" y="132">year: 2009</text>
+      <circle cx="76" cy="153" r="2.2" fill="#333" />
+      <text x="88" y="158">color: green</text>
+    </g>
+  </g>
+
+  <g v-click class="regression-step">
+    <path d="M 268 118 C 320 78, 360 78, 394 114" fill="none" stroke="#3b4252" stroke-width="4" stroke-linecap="butt" marker-end="url(#regression-arrowhead)" />
+    <rect x="400" y="90" width="130" height="60" fill="#0000FF" stroke="#0000FF" stroke-width="3" />
+    <text x="465" y="128" text-anchor="middle" font-family="system-ui, sans-serif" style="font-size:24px;font-weight:500" fill="#fff">model</text>
+  </g>
+
+  <g v-click class="regression-step">
+    <path d="M 532 124 C 580 166, 630 166, 672 130" fill="none" stroke="#3b4252" stroke-width="4" stroke-linecap="butt" marker-end="url(#regression-arrowhead)" />
+    <text x="684" y="132" font-family="system-ui, sans-serif" style="font-size:26px;font-weight:400;font-style:italic" fill="#c0392b">54.32 hp</text>
+  </g>
+</svg>
+
+<style>
+.regression-slide {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.regression-slide .my-auto {
+  width: 100%;
+}
+.regression-slide h1 {
+  text-align: center;
+}
+.regression-diagram {
+  display: block;
+  width: 100%;
+  max-width: 820px;
+  margin: 0.5rem auto 0;
+}
+.regression-step {
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+.regression-step.slidev-vclick-hidden {
+  opacity: 0;
+  transform: translateX(-28px);
+}
+</style>
+
+---
+class: iris-classification
+---
+
+# Classification: Iris dataset
+
+<svg class="iris-diagram" viewBox="0 0 860 250" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="iris-arrowhead" markerWidth="14" markerHeight="14" refX="10" refY="7" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L14,7 L0,14 Z" fill="#3b4252" />
+    </marker>
+  </defs>
+
+  <!-- Paper with flower features -->
+  <g v-click transform="rotate(-3 155 120)" style="filter: drop-shadow(5px 5px 3px rgba(0,0,0,0.15));">
+    <rect x="52" y="32" width="208" height="174" rx="3" fill="#fffdf5" stroke="#bbb" stroke-width="1.5" />
+    <text x="72" y="72" font-family="Georgia, serif" style="font-size:20px;font-weight:700" fill="#222">Flower features</text>
+    <line x1="72" y1="82" x2="238" y2="82" stroke="#ddd" stroke-width="1" />
+    <g font-family="Georgia, serif" style="font-size:15.5px" fill="#222">
+      <circle cx="76" cy="101" r="2.2" fill="#333" />
+      <text x="88" y="106">sepal length: 5.1</text>
+      <circle cx="76" cy="127" r="2.2" fill="#333" />
+      <text x="88" y="132">sepal width: 3.5</text>
+      <circle cx="76" cy="153" r="2.2" fill="#333" />
+      <text x="88" y="158">petal length: 1.4</text>
+      <circle cx="76" cy="179" r="2.2" fill="#333" />
+      <text x="88" y="184">petal width: 0.2</text>
+    </g>
+  </g>
+
+  <g v-click class="iris-step">
+    <path d="M 268 118 C 320 78, 360 78, 394 114" fill="none" stroke="#3b4252" stroke-width="4" stroke-linecap="butt" marker-end="url(#iris-arrowhead)" />
+    <rect x="400" y="90" width="130" height="60" fill="#000" stroke="#000" stroke-width="3" />
+    <text x="465" y="128" text-anchor="middle" font-family="system-ui, sans-serif" style="font-size:24px;font-weight:500" fill="#fff">model</text>
+  </g>
+
+  <g v-click class="iris-step">
+    <path d="M 532 124 C 580 166, 630 166, 672 130" fill="none" stroke="#3b4252" stroke-width="4" stroke-linecap="butt" marker-end="url(#iris-arrowhead)" />
+    <text x="684" y="132" font-family="system-ui, sans-serif" style="font-size:26px;font-weight:400;font-style:italic" fill="#c0392b">"setosa"</text>
+  </g>
+</svg>
+
+<style>
+.iris-classification {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.iris-classification .my-auto {
+  width: 100%;
+}
+.iris-classification h1 {
+  text-align: center;
+}
+.iris-diagram {
+  display: block;
+  width: 100%;
+  max-width: 820px;
+  margin: 0.5rem auto 0;
+}
+.iris-step {
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+.iris-step.slidev-vclick-hidden {
+  opacity: 0;
+  transform: translateX(-28px);
+}
+</style>
+
+---
+
+# Supervised vs Unsupervised learning
+
+In all these examples, each of the training data had a clear input and output.
+This setting is called **supervised learning**.
+
+We may have settings in which a clear label is not given, or does not exist at all.
+This setting is called **unsupervised learning**.
+
+A typical task in unsupervised learning is *clustering*: a model should divide data points in a number of clusters,
+and assign each of the points to a cluster.
