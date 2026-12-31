@@ -968,3 +968,131 @@ This setting is called **unsupervised learning**.
 
 A typical task in unsupervised learning is *clustering*: a model should divide data points in a number of clusters,
 and assign each of the points to a cluster.
+
+---
+
+# Supervised learning
+
+While training, data is fed to the model with the <span style="color:red">correct</span> label.
+The goal is to predict values that are as close to the label as possible.
+
+All the examples seen here are supervised.
+
+We will see these in L2 and L3.
+
+---
+class: clustering-slide
+---
+
+# Unsupervised learning
+
+The ground truth is not known, or does not exist.
+
+<figure class="clustering-figure">
+  <svg viewBox="0 0 600 450">
+    <defs>
+      <radialGradient
+        v-for="(centroid, cluster) in centroids"
+        :id="'cluster-glow-' + cluster"
+        :key="cluster"
+        gradientUnits="userSpaceOnUse"
+        :cx="centroid[0]"
+        :cy="centroid[1]"
+        r="200"
+      >
+        <stop offset="0%" :stop-color="colors[cluster]" stop-opacity="0.4" />
+        <stop offset="100%" :stop-color="colors[cluster]" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+    <circle
+      v-for="(point, index) in points"
+      :key="index"
+      :cx="point.x"
+      :cy="point.y"
+      r="4"
+      fill="#4a4a4a"
+    />
+    <g v-click class="clustering-colors">
+      <circle
+        v-for="(centroid, cluster) in centroids"
+        :key="'glow-' + cluster"
+        :cx="centroid[0]"
+        :cy="centroid[1]"
+        r="200"
+        :fill="'url(#cluster-glow-' + cluster + ')'"
+      />
+      <circle
+        v-for="(point, index) in points"
+        :key="index"
+        :cx="point.x"
+        :cy="point.y"
+        r="4"
+        :fill="colors[point.cluster]"
+      />
+    </g>
+  </svg>
+</figure>
+
+<script setup>
+
+function mulberry32(seed) {
+  return () => {
+    seed = (seed + 0x6D2B79F5) | 0
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed)
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+  }
+}
+
+const random = mulberry32(42)
+const gaussian = () => {
+  const u = Math.max(random(), 1e-9)
+  return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * random())
+}
+
+const colors = ['#4C72B0', '#DD8452', '#55A868']
+const centroids = [[170, 300], [430, 310], [300, 145]]
+const points = centroids.flatMap(([cx, cy], cluster) =>
+  Array.from({ length: 80 }, () => ({
+    x: cx + gaussian() * 45,
+    y: cy + gaussian() * 45,
+    cluster,
+  })),
+)
+</script>
+
+We will see these in L5
+
+<style>
+.clustering-slide {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.clustering-slide .my-auto {
+  width: 100%;
+}
+.clustering-slide h1 {
+  text-align: center;
+}
+.clustering-figure {
+  width: min(100%, 620px);
+  margin: 0.2rem auto 0;
+  text-align: center;
+}
+.clustering-figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 250px;
+  margin: 0 auto;
+  overflow: visible;
+}
+.clustering-colors {
+  transition: opacity 0.45s ease;
+}
+.clustering-figure figcaption {
+  font-size: 0.9em;
+  opacity: 0.75;
+}
+</style>
