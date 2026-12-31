@@ -622,7 +622,7 @@ To give some intuition, here are some famous datasets in the ML community
 
 ---
 layout: image-left
-image: ./images/irissetosa.jpg
+image: /images/irissetosa.jpg
 ---
 
 # Iris dataset
@@ -650,13 +650,13 @@ A dataset about handwritten digit recognition.
 - Task: predict the digit shown in the image
 
 <div class="mnist-gallery">
-  <figure><img src="./images/mnist/digit_1.png"><figcaption>1</figcaption></figure>
-  <figure><img src="./images/mnist/digit_2.png"><figcaption>2</figcaption></figure>
-  <figure><img src="./images/mnist/digit_3.png"><figcaption>3</figcaption></figure>
-  <figure><img src="./images/mnist/digit_6.png"><figcaption>6</figcaption></figure>
-  <figure><img src="./images/mnist/digit_2_2.png"><figcaption>2</figcaption></figure>
-  <figure><img src="./images/mnist/digit_4.png"><figcaption>4</figcaption></figure>
-  <figure><img src="./images/mnist/digit_1_2.png"><figcaption>1</figcaption></figure>
+  <figure><img src="/images/mnist/digit_1.png"><figcaption>1</figcaption></figure>
+  <figure><img src="/images/mnist/digit_2.png"><figcaption>2</figcaption></figure>
+  <figure><img src="/images/mnist/digit_3.png"><figcaption>3</figcaption></figure>
+  <figure><img src="/images/mnist/digit_6.png"><figcaption>6</figcaption></figure>
+  <figure><img src="/images/mnist/digit_2_2.png"><figcaption>2</figcaption></figure>
+  <figure><img src="/images/mnist/digit_4.png"><figcaption>4</figcaption></figure>
+  <figure><img src="/images/mnist/digit_1_2.png"><figcaption>1</figcaption></figure>
 </div>
 
 <style>
