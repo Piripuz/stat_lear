@@ -67,7 +67,7 @@ class: notebook-slide
 <v-clicks>
 
 - People **do** use LLMs for programming
-- I do not encourage students to use LLMs, neither I discourage them from
+- I do not encourage students to use LLMs, neither I discourage you from
 - You do need at least to understand what the LLM does
 
 </v-clicks>
@@ -86,14 +86,14 @@ class: notebook-slide
 
 # Brief Outline
 
-| Date         | Lecture duration | Topic                                                           |
-|--------------|------------------|-----------------------------------------------------------------|
-| 08/1 (Today) | 2h               | Course introduction: administrative things, Python, data, model |
-| 15/1         | 1h               | Linear Models for Supervised Learning                           |
-| 22/1         | 1h               | Tree-based and Ensemble Models                                  |
-| 29/1         | 1h               | Model Evaluation                                                |
-| 5/2          | 1h               | Models for Unsupervised Learning                                |
-| 12/2         | 1h               | Brief intro to Neural Networks                                  |
+| Lecture | Date         | Duration | Topic                                                           |
+|---------|--------------|----------|-----------------------------------------------------------------|
+| L1      | 8/1 (Today) | 2h       | Course introduction: administrative things, Python, data, model |
+| L2      | 15/1         | 1h       | Linear Models for Supervised Learning                           |
+| L3      | 22/1         | 1h       | Tree-based and Ensemble Models                                  |
+| L4      | 29/1         | 1h       | Model Evaluation                                                |
+| L5      | 5/2          | 1h       | Models for Unsupervised Learning                                |
+| L6      | 12/2         | 1h       | Brief intro to Neural Networks                                  |
 
 ---
 
@@ -174,7 +174,7 @@ The field of machine learning saw huge improvements in recent years:
 # Machine Learning vs Econometrics
 
 Machine learning and econometrics share part of the setting,
-but differ in focus and goals:
+but differ in fundamental assumptions:
 
 <v-clicks>
 
@@ -292,7 +292,7 @@ class: pipeline-slide
 }}%%
 flowchart LR
   A("<div class='step'><b>Data import and processing</b><ul><li>pandas</li><li>numpy</li></ul></div>")
-  B("<div class='step'><b>Model training and prediction</b>\nDepending on the use case: <ul><li>scikit-learn</li><li>pytorch</li><li>transformers</li></ul></div>")
+  B("<div class='step'><b>Model training and prediction</b>\nDepending on the use case: <ul><li>scikit-learn</li><li>pytorch</li><li>transformers</li><li>opencv</li></ul></div>")
   C("<div class='step'><b>Display of data and model predictions</b><ul><li>matplotlib</li><li>seaborn</li></ul></div>")
 
   A --> B --> C
@@ -352,6 +352,9 @@ used as input to a model.
 
 Suppose we are trying to distinguish working days from holidays.
 We could want to use features such as
+
+</v-click>
+<v-click>
 
 * Number of day in the month
 * Name of the month
@@ -796,7 +799,9 @@ X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3)
 <v-click>
 
 This makes the test set take 30% of the data.
-The model is then trained on `X_train`, `y_train`.
+
+The model is then trained on `X_train`, `y_train`,
+and its performance are evaluated by looking at how close its prediction on `X_test` are to `y_test`
 
 </v-click>
 
@@ -809,7 +814,7 @@ Given any data point, a model infers an output for it.
 The output itself can be qualitative or quantitative.
 Based on this, the model can be a
 
-  * **Regression model** - if the output is *quantitative*. *Logistic regression* is a nice example of this.
+  * **Regression model** - if the output is *quantitative*. *Linear regression* is a nice example of this.
   * **Classification model** - if the output is *qualitative*: its output are *classes*.
 
 ---
@@ -817,6 +822,8 @@ class: regression-slide
 ---
 
 # Regression: Car dataset
+
+Suppose we want to predict the power of a car.
 
 <svg class="regression-diagram" viewBox="0 0 860 250" xmlns="http://www.w3.org/2000/svg">
   <defs>
@@ -883,6 +890,8 @@ class: iris-classification
 ---
 
 # Classification: Iris dataset
+
+Here, we want to predict the type of a plant.
 
 <svg class="iris-diagram" viewBox="0 0 860 250" xmlns="http://www.w3.org/2000/svg">
   <defs>
