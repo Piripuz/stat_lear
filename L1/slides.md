@@ -67,7 +67,7 @@ class: notebook-slide
 <v-clicks>
 
 - People **do** use LLMs for programming
-- I do not encourage students to use LLMs, neither I discourage you from
+- I do not encourage students to use LLMs, nor do I discourage you from doing so
 - You do need at least to understand what the LLM does
 
 </v-clicks>
@@ -103,7 +103,7 @@ The exam will be a project - applying ML techniques to some dataset.
 
 * You will have considerable freedom in choosing what to work on
 * Grade will be determined by the value of the idea behind the project
-* Do not hesitate in asking for help if you have questions
+* Do not hesitate to ask for help if you have questions
 
 ---
 section: 'Introduction'
@@ -220,7 +220,7 @@ With the right library, complex models can be executed with very simple commands
 from sklearn.ensemble import RandomForestClassifier
 
 classifier = RandomForestClassifier()
-classifier.fit(X_train, Y_train)
+classifier.fit(X_train, y_train)
 
 classifier.predict(X_future)
 ```
@@ -244,7 +244,7 @@ Mainstream and fundamental libraries for machine learning:
 | `numpy`        | Numerical and scientific computing                                                     |
 | `pandas`       | Data analysis and handling                                                             |
 | `matplotlib`   | Plots. Very powerful                                                                   |
-| `scikit learn` | Machine Learning library. All the main ML algorithms, main library used in the course. |
+| `scikit-learn` | Machine Learning library. All the main ML algorithms, main library used in the course. |
 
 </v-clicks>
 
@@ -331,8 +331,8 @@ Data is whatever kind of recorded information:
 
 It can be thought of as a standardized measurement of objects of the same basic type.
 
-Each of such measurement of a single object is called *observation*, or *data point*.
-It will be described by a number of *features*
+Each such measurement of a single object is called an *observation*, or *data point*.
+It is described by a number of *features*.
 
 </v-clicks>
 
@@ -356,7 +356,7 @@ We could want to use features such as
 </v-click>
 <v-click>
 
-* Number of day in the month
+* Day of the month
 * Name of the month
 
 </v-click>
@@ -379,7 +379,7 @@ These include for instance
 Apart from being more or less informative, features can fall into two categories: **qualitative** and **quantitative**.
 
 * The maximum temperature in Caen is a **quantitative** feature: it is numerical, and a value can be bigger than another one.
-* The moon phase is a **qualitative** feature: it takes values in a finite set, and there is no clear ordering of its values.
+* The moon phase can be a **qualitative** feature: it takes values in a finite set, and there is no clear ordering of its values.
 
 For handling qualitative features, numeric codes are derived from them.
 The process of finding out a numeric code is an *encoding*
@@ -600,19 +600,19 @@ table {
     * Categories are properly separated
   * <span style="color: red; font-weight: bold">Cons:</span>
     * A priori, a large number of parameters must be handled
-    * Loss of flexibility for categories that could be slightly dependant
+    * Loss of flexibility for categories that could be slightly dependent
 
 </v-clicks>
 
-<!-- Colours are indeed slightly dependant: purple is blue + red -->
+<!-- Colours are indeed slightly dependent: purple is blue + red -->
 
 ---
 
-# Key Takeouts on Data
+# Key Takeaways on Data
 
 * **Data** are information about the world, and are distinguished by the values of their **features**
 * Features can be quantitative or qualitative
-* Qualitative features need to be turned to numbers. Encodings should be carefully designed
+* Qualitative features need to be converted to numbers. Encodings should be carefully designed
 
 ---
 
@@ -627,7 +627,7 @@ image: ./images/irissetosa.jpg
 
 # Iris dataset
 
-Observation about some observed flower species (*iris setosa, iris versicolor* and *iris virginica*).
+Observations of three Iris species (*Iris setosa*, *Iris versicolor*, *Iris virginica*).
 
 - 4 quantitative features: sepal length, sepal width, petal length, petal width
 - Task: predict the species from the four measurements
@@ -714,7 +714,7 @@ class: quote-slide
 
 # What is a *model*?
 
-> "A computer program is said to learn from experience E with respect to some class of tasks T and performance measure P, if its performance at the tasks in T, as measured by P, improves with experience E."
+> "A computer program is said to learn from experience E with respect to some class of tasks T and performance measure P, if its performance at tasks in T, as measured by P, improves with experience E."
 
 Tom Mitchell, *Machine Learning* (1997)
 
@@ -801,7 +801,7 @@ X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3)
 This makes the test set take 30% of the data.
 
 The model is then trained on `X_train`, `y_train`,
-and its performance are evaluated by looking at how close its prediction on `X_test` are to `y_test`
+and its performance is evaluated by looking at how close its predictions on `X_test` are to `y_test`
 
 </v-click>
 
@@ -960,13 +960,13 @@ Here, we want to predict the type of a plant.
 
 # Supervised vs Unsupervised learning
 
-In all these examples, each of the training data had a clear input and output.
+In all these examples, each training example had a labelled input–output pair.
 This setting is called **supervised learning**.
 
 We may have settings in which a clear label is not given, or does not exist at all.
 This setting is called **unsupervised learning**.
 
-A typical task in unsupervised learning is *clustering*: a model should divide data points in a number of clusters,
+A typical task in unsupervised learning is *clustering*: a model should divide data points into a number of clusters,
 and assign each of the points to a cluster.
 
 ---
